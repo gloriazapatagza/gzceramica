@@ -42,15 +42,41 @@ header.sc{border-bottom-color:var(--line)}
 .brand .tag{font-size:13px;line-height:1.2;color:var(--soft);letter-spacing:.02em}
 nav{display:flex;gap:clamp(14px,2.6vw,34px);flex-wrap:wrap;justify-content:flex-end}
 nav a{padding:10px 0;position:relative}
+.about-btn{font:inherit;text-transform:inherit;letter-spacing:inherit;color:inherit;background:none;border:0;padding:10px 0;cursor:pointer}
 nav a.cur::after{content:"";position:absolute;left:0;right:0;bottom:4px;height:1px;background:currentColor}
 @media(max-width:600px){header{flex-direction:column;gap:6px;padding:14px 16px 6px}.brand{align-items:center}nav{justify-content:center;gap:18px}}
 </style>
 <header id="top">
   <a class="brand" href="#inicio"><span class="serif name">Gloria Zapata</span><span class="tag">Cerámica hecha a mano</span></a>
   <nav class="cap" aria-label="Principal">
+    <button class="about-btn" type="button" aria-controls="about" aria-expanded="false">Acerca de mí</button>
     <a href="#contacto">Contacto</a>
   </nav>
 </header>
+
+<style>
+.veil{position:fixed;inset:0;z-index:20;background:rgba(255,255,255,.55);opacity:0;pointer-events:none;transition:opacity .4s}
+.about{position:fixed;z-index:21;top:0;left:0;bottom:0;width:min(560px,92vw);background:var(--bg);border-right:1px solid var(--line);transform:translateX(-102%);transition:transform .55s cubic-bezier(.2,.7,.2,1);overflow:auto;display:flex;flex-direction:column}
+.about::before{content:"";position:absolute;inset:0;background:url(gloria.jpg) center 30%/cover;opacity:.09;pointer-events:none}
+.about>*{position:relative}
+body.about-on .about{transform:none}
+body.about-on .veil{opacity:1;pointer-events:auto}
+.about .x{align-self:flex-end;background:none;border:0;font:300 30px/1 Jost,sans-serif;color:var(--ink);width:48px;height:48px;margin:12px 12px 0 0;cursor:pointer}
+.about .in{padding:clamp(8px,3vw,24px) clamp(24px,4vw,48px) 48px}
+.about h2{font-size:clamp(32px,4vw,44px);line-height:1.05;margin:0 0 28px}
+.about p{font-size:17px;line-height:1.65;margin:0 0 24px;text-align:justify;hyphens:auto;max-width:60ch}
+.about .meta{text-align:left;color:var(--soft);font-size:15px;line-height:1.7;margin-top:36px}
+.about .meta a{color:var(--ink)}
+</style>
+<div class="veil" aria-hidden="true"></div>
+<aside class="about" id="about" aria-label="Acerca de mí" aria-hidden="true">
+  <button class="x" type="button" aria-label="Cerrar">×</button>
+  <div class="in">
+    <h2 class="serif">Acerca de mí</h2>
+    <p>Gloria Zapata, originaria de Monterrey y fundadora del taller Casa Buztina, es una artista cerámica multidisciplinaria. Su experiencia e interés por conocer de cerca los materiales con los que trabaja la ha llevado al desarrollo de sus propias pastas y esmaltes, traduciéndose en una línea visual única e indudablemente propia.</p>
+    <p class="meta">Monterrey, NL<br><a href="https://www.instagram.com/gzceramica/" target="_blank" rel="noopener">@gzceramica</a><br><a href="mailto:gloria@gzceramica.com">gloria@gzceramica.com</a></p>
+  </div>
+</aside>
 
 <main>
 <!-- INICIO -->
@@ -152,6 +178,16 @@ addEventListener('hashchange',route);route();
   const set=document.querySelector('.set'),belt=document.querySelector('.belt');
   const speed=()=>{const w=set.scrollWidth;if(w)belt.style.setProperty('--dur',(w/45)+'s')};
   speed();addEventListener('resize',speed);addEventListener('load',speed);
+}
+/* Panel Acerca de mí */
+{
+  const btn=$('.about-btn'),pan=$('#about');
+  const set=on=>{document.body.classList.toggle('about-on',on);btn.setAttribute('aria-expanded',on);pan.setAttribute('aria-hidden',!on);if(on)pan.querySelector('.x').focus()};
+  btn.addEventListener('click',()=>set(!document.body.classList.contains('about-on')));
+  pan.querySelector('.x').addEventListener('click',()=>{set(false);btn.focus()});
+  $('.veil').addEventListener('click',()=>set(false));
+  addEventListener('keydown',e=>{if(e.key==='Escape')set(false)});
+  addEventListener('hashchange',()=>set(false));
 }
 addEventListener('scroll',()=>$('header').classList.toggle('sc',scrollY>8),{passive:true});
 $('#yr').textContent=new Date().getFullYear();
