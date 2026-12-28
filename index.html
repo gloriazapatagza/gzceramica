@@ -6,7 +6,9 @@
 <title>Gloria Zapata · Cerámica</title>
 <meta name="claude:search" content="Sitio web de portafolio para una ceramista: nombre arriba, fotos de las piezas en un collage de carruseles con flechas y página de contacto. Estética sobria de catálogo impreso: fondo blanco, fotografías sobre negro y una serif delgada. Similar a un portafolio de diseñador o una tienda de cerámica artesanal.">
 <meta name="description" content="Gloria Zapata — cerámica de alta temperatura hecha en torno. Monterrey, Nuevo León.">
-<link rel="icon" href="gz-oscuro.png">
+<link rel="icon" type="image/png" sizes="64x64" href="favicon.png?v=2">
+<link rel="shortcut icon" href="favicon.ico?v=2">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=2">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Jost:wght@300;400&display=swap" rel="stylesheet">
@@ -35,14 +37,16 @@ img{display:block;max-width:100%}
 <style>
 header{position:sticky;top:0;z-index:5;background:var(--bg);display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px max(4vw,16px);border-bottom:1px solid transparent;transition:border-color .3s}
 header.sc{border-bottom-color:var(--line)}
-.brand{font-size:28px;line-height:1}
+.brand{display:flex;flex-direction:column;gap:5px}
+.brand .name{font-size:28px;line-height:1}
+.brand .tag{font-size:13px;line-height:1.2;color:var(--soft);letter-spacing:.02em}
 nav{display:flex;gap:clamp(14px,2.6vw,34px);flex-wrap:wrap;justify-content:flex-end}
 nav a{padding:10px 0;position:relative}
 nav a.cur::after{content:"";position:absolute;left:0;right:0;bottom:4px;height:1px;background:currentColor}
-@media(max-width:600px){header{flex-direction:column;gap:6px;padding:14px 16px 6px}nav{justify-content:center;gap:18px}}
+@media(max-width:600px){header{flex-direction:column;gap:6px;padding:14px 16px 6px}.brand{align-items:center}nav{justify-content:center;gap:18px}}
 </style>
 <header id="top">
-  <a class="brand serif" href="#inicio">Gloria Zapata</a>
+  <a class="brand" href="#inicio"><span class="serif name">Gloria Zapata</span><span class="tag">Cerámica hecha a mano</span></a>
   <nav class="cap" aria-label="Principal">
     <a href="#contacto">Contacto</a>
   </nav>
@@ -267,7 +271,12 @@ input,textarea{font:300 16px/1.5 Jost,sans-serif;color:var(--ink);background:tra
 input:focus,textarea:focus,a:focus-visible,button:focus-visible{outline:1px solid var(--ink);outline-offset:4px}
 textarea{min-height:120px;resize:vertical}
 form button{justify-self:start;background:none;color:var(--ink);cursor:pointer;font:inherit}
-#sent{color:var(--soft);min-height:1.6em;margin:0}
+.quote{margin-top:28px}
+.quote summary{list-style:none;cursor:pointer;display:inline-block}
+.quote summary::-webkit-details-marker{display:none}
+.quote[open] summary{background:var(--ink);color:var(--bg)}
+.quote .opts{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px}
+.quote .opts p{flex-basis:100%;margin:0;color:var(--soft);font-size:15px}
 @media(max-width:760px){.contact{grid-template-columns:1fr}}
 </style>
 <section class="view" id="v-contacto">
@@ -278,8 +287,16 @@ form button{justify-self:start;background:none;color:var(--ink);cursor:pointer;f
       <p class="sub">Para pedidos, colaboraciones o preguntas sobre las piezas.</p>
       <dl class="cap">
         <dt>Correo</dt><dd style="text-transform:none;letter-spacing:0"><a href="mailto:gloria@gzceramica.com">gloria@gzceramica.com</a></dd>
-        <dt>Estudio</dt><dd>Monterrey, Nuevo León</dd>
+        <dt>Estudio</dt><dd style="text-transform:none;letter-spacing:0;font-size:15px">Monterrey, NL</dd>
       </dl>
+      <details class="quote">
+        <summary class="btn cap">Cotizar</summary>
+        <div class="opts">
+          <p>¿Por dónde prefieres escribirme?</p>
+          <a class="btn cap" href="https://wa.me/528129063495?text=Hola%20Gloria%2C%20me%20gustar%C3%ADa%20cotizar%20una%20pieza." target="_blank" rel="noopener">WhatsApp</a>
+          <a class="btn cap" href="https://www.instagram.com/gzceramica/" target="_blank" rel="noopener">Instagram</a>
+        </div>
+      </details>
     </div>
   </div>
 </section>
