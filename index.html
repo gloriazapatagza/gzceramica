@@ -81,14 +81,13 @@ body.about-on .veil{opacity:1;pointer-events:auto}
 <main>
 <!-- INICIO -->
 <style>
-.strip{overflow:hidden;padding:clamp(40px,8vh,96px) 0 clamp(48px,8vw,120px)}
-.belt{display:flex;width:max-content;animation:belt var(--dur,240s) linear infinite}
-.strip:hover .belt{animation-play-state:paused}
+.strip{overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;cursor:grab;padding:clamp(40px,8vh,96px) 0 clamp(48px,8vw,120px)}
+.strip::-webkit-scrollbar{display:none}
+.strip.drag{cursor:grabbing}
+.belt{display:flex;width:max-content}
 .set{display:flex;gap:8px;padding-right:8px}
 .set img{height:clamp(300px,68vh,780px);width:auto;display:block;background:#111;user-select:none;-webkit-user-drag:none}
-@keyframes belt{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 @media(max-width:600px){.set img{height:56vh}}
-@media (prefers-reduced-motion:reduce){.strip{overflow-x:auto}.belt{animation:none}.set[aria-hidden]{display:none}}
 .wrap{max-width:1240px;margin:0 auto;padding:clamp(32px,5vw,72px) max(4vw,16px)}
 .ttl{font-size:clamp(36px,5vw,52px);line-height:1.05;margin:0 0 8px}
 .sub{color:var(--soft);margin:0 0 clamp(28px,4vw,48px)}
@@ -173,11 +172,30 @@ function route(){
 }
 addEventListener('hashchange',route);route();
 
-/* Tira de fotos que se recorre de derecha a izquierda */
+/* Tira de fotos: avanza sola de derecha a izquierda y se puede deslizar con el dedo */
 {
-  const set=document.querySelector('.set'),belt=document.querySelector('.belt');
-  const speed=()=>{const w=set.scrollWidth;if(w)belt.style.setProperty('--dur',(w/45)+'s')};
-  speed();addEventListener('resize',speed);addEventListener('load',speed);
+  const st=document.querySelector('.strip'),set=st.querySelector('.set');
+  const SPEED=60, calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let x=0,last=0,hold=0,touching=false,hover=false;
+  const W=()=>set.offsetWidth;
+  const wrap=()=>{const w=W();if(!w)return;if(st.scrollLeft>=w)st.scrollLeft-=w;else if(st.scrollLeft<=0&&!touching)st.scrollLeft+=w};
+  const rest=()=>{hold=performance.now()+1800};
+  const tick=t=>{const dt=Math.min(.05,(t-last)/1000||0);last=t;
+    if(!calm&&!touching&&!hover&&t>hold&&W()){x=(Math.abs(x-st.scrollLeft)>2?st.scrollLeft:x)+SPEED*dt;st.scrollLeft=x;wrap();if(st.scrollLeft<x-1)x=st.scrollLeft}
+    else x=st.scrollLeft;
+    requestAnimationFrame(tick)};
+  st.addEventListener('touchstart',()=>{touching=true},{passive:true});
+  st.addEventListener('touchend',()=>{touching=false;rest()},{passive:true});
+  st.addEventListener('scroll',()=>{if(touching||hover)wrap()},{passive:true});
+  st.addEventListener('wheel',rest,{passive:true});
+  st.addEventListener('mouseenter',()=>{hover=true});
+  st.addEventListener('mouseleave',()=>{hover=false;rest()});
+  /* arrastrar con el mouse en computadora */
+  let dx=null,sl=0;
+  st.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse')return;dx=e.clientX;sl=st.scrollLeft;st.classList.add('drag');e.preventDefault()});
+  addEventListener('pointermove',e=>{if(dx===null)return;st.scrollLeft=sl-(e.clientX-dx);wrap()});
+  addEventListener('pointerup',()=>{if(dx===null)return;dx=null;st.classList.remove('drag');rest()});
+  requestAnimationFrame(tick);
 }
 /* Panel Acerca de mí */
 {
